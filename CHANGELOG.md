@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026.12.04
+
+### What Changed
+- All bars: icons show again. Arch replaced `ttf-font-awesome` with `woff2-font-awesome` (Font Awesome 7), whose
+  fonts are named `Font Awesome 7 Free` / `Font Awesome 7 Brands`. The config asked for `FontAwesome` and
+  `FontAwesome5Brands`, which no longer exist, so fontconfig fell back to Noto Sans: workspace icons, the
+  volume/memory/CPU/date icons and the title icon were blank (bspwm showed an empty left side).
+- Volume module shows the number again on PipeWire. `pavolume.sh` read the volume with `pacmd`, which only exists
+  under PulseAudio, so the bar showed a bare `%`.
+
+### Technical Details
+- `font-1` in all 23 bars is now `"Font Awesome 7 Free:style=Solid:size=N;0"` (same size as before);
+  `FontAwesome5Brands` became `Font Awesome 7 Brands`, and every bar without a `font-4` got
+  `font-4 = "Font Awesome 7 Brands:size=N;0"`. The brand glyphs (Firefox and others) are used as workspace icons,
+  so every bar needs it. Slots were renamed or appended, never inserted, so `%{Tn}` indices don't shift.
+- Coverage checked with `fc-list ":charset=<cp>"` for all 68 private-use codepoints in the config: 60 in FA7 Solid,
+  7 in FA7 Brands, 1 (U+F300) in neither. That one sits only in the unused `[module/sep]` alternative separator.
+- `pavolume.sh`: `pactl get-default-sink`, `pactl get-sink-volume`, `LC_ALL=C pactl get-sink-mute` (keeps
+  yes/no untranslated) and `pactl list short sinks/sink-inputs` replace the four `pacmd` calls. Works on PulseAudio
+  and PipeWire. The rest of the script is unchanged (no `set -euo pipefail`: it's a long-running listener where
+  an empty grep is normal).
+- Tested live on picard (bspwm, kiro-bspwm-nemesis 26.12-02, PipeWire): all icons render, volume shows 40%.
+
+### Files Modified
+- `etc/skel/.config/polybar/config.ini`
+- `etc/skel/.config/polybar/scripts/pavolume.sh`
+- `CHANGELOG.md`
+
 ## 2026.10.25
 
 ### What Changed
