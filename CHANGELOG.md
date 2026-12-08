@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.12.08
+
+### What Changed
+- **App-menu icon on the i3 and bspwm bars**: it opens the same rofi launcher as Super+D, sits centred on the bar's background, and the bspwm layout icon no longer looks like it.
+- Selected entry in the app menu has a colour again (it was undefined).
+
+### Technical Details
+- Promoted from the testing twin kiro-polybar-nemesis (d98e641): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/polybar/config.ini`
+- `etc/skel/.config/polybar/scripts/rofi/colors.rasi`
+- `etc/skel/.config/polybar/scripts/rofi/launcher2.rasi`
+
 ## 2026.12.04
 
 ### What Changed
